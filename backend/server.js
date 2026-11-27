@@ -23,7 +23,8 @@ app.use(cors({
   credentials: true
 }));
 
-app.use(express.json());
+app.set('trust proxy', 1); // correct client IPs behind Render/Netlify proxies (rate limiting)
+app.use(express.json({ limit: '20kb' }));
 
 // Routes
 const projectRoutes = require('./routes/projectRoutes');

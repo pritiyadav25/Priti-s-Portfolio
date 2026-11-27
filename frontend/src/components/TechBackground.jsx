@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import techBg from '../assets/tech_glass_bg.jpg';
 
 const codeGlyphs = [
   '{ }', '< />', 'const', 'async', 'await', '=>', '0101', 'git commit',
@@ -42,7 +43,7 @@ export default function TechBackground() {
             linear-gradient(180deg, rgba(8, 12, 22, 0.78) 0%, rgba(9, 14, 26, 0.82) 40%, rgba(6, 9, 17, 0.92) 100%),
             radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 60%),
             radial-gradient(circle at 80% 80%, rgba(129, 140, 248, 0.12) 0%, transparent 60%),
-            url('/src/assets/tech_glass_bg.jpg')
+            url(${techBg})
           `,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
@@ -207,7 +208,7 @@ export default function TechBackground() {
         body.light .tech-bg-base {
           background-image: 
             linear-gradient(180deg, rgba(248, 250, 252, 0.88) 0%, rgba(241, 245, 249, 0.92) 50%, rgba(226, 232, 240, 0.95) 100%),
-            url('/src/assets/tech_glass_bg.jpg') !important;
+            url(${techBg}) !important;
           opacity: 0.3 !important;
         }
 

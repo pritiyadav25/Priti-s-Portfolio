@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Toaster } from 'react-hot-toast';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -11,6 +11,7 @@ import Footer from './components/Footer';
 import Chatbot from './components/Chatbot';
 import BackToTop from './components/BacktoTop';
 import TechBackground from './components/TechBackground';
+import HireMeModal from './components/HireMeModal';
 import './styles/global.css';
 
 // Helper to convert hex to rgb for CSS glow variables
@@ -25,6 +26,9 @@ function App() {
   const [accentColor, setAccentColor] = useState(() => {
     return localStorage.getItem('userAccentColor') || '#38bdf8';
   });
+  const [hireOpen, setHireOpen] = useState(false);
+  const openHire = useCallback(() => setHireOpen(true), []);
+  const closeHire = useCallback(() => setHireOpen(false), []);
 
   useEffect(() => {
     document.documentElement.style.setProperty('--accent', accentColor);
@@ -42,9 +46,9 @@ function App() {
       {/* Living Software Engineering Background with Floating Glowing Orbs & Code Stream */}
       <TechBackground />
 
-      <Navbar setAccentColor={setAccentColor} />
+      <Navbar setAccentColor={setAccentColor} onHire={openHire} />
       <main style={{ flex: 1, position: 'relative', zIndex: 1 }}>
-        <Hero />
+        <Hero onHire={openHire} />
         <Projects />
         <Skills />
         <Experience />
@@ -64,6 +68,7 @@ function App() {
       />
       <Chatbot />
       <BackToTop />
+      <HireMeModal open={hireOpen} onClose={closeHire} />
     </motion.div>
   );
 }

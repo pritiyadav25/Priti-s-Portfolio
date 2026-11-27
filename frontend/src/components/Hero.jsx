@@ -1,27 +1,27 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import Typed from 'typed.js';
 import profileImg from '../assets/profile.jpg';
 import tsaWebsiteImg from '../assets/tsa_website.jpg';
 import SocialLinks from './SocialLinks';
+import { profile } from '../data/profile';
 import {
-  FaRocket, FaFileDownload, FaEnvelope, FaTimes, FaGraduationCap,
-  FaCode, FaCheckCircle, FaLaptopCode, FaPhoneAlt, FaMapMarkerAlt,
-  FaExternalLinkAlt, FaSearchPlus, FaArrowRight, FaEye
+  FaFileDownload, FaGraduationCap, FaUserTie, FaBuilding,
+  FaCode, FaLaptopCode, FaMapMarkerAlt,
+  FaExternalLinkAlt, FaSearchPlus, FaArrowRight
 } from 'react-icons/fa';
 
-export default function Hero() {
+export default function Hero({ onHire }) {
   const typingRef = useRef(null);
-  const [showResumeModal, setShowResumeModal] = useState(false);
 
   useEffect(() => {
     const typed = new Typed(typingRef.current, {
       strings: [
-        'Full Stack Developer @ Ebslon Infotech 💼',
-        'React.js & Next.js Architecture ⚛️',
-        'MERN & REST API Engineering ⚡',
-        'Enterprise ERP & Live Production Systems 🏢',
-        'DSA & Problem Solving in Java/JS 🧠',
+        'Full Stack Developer (MERN)',
+        'React.js & Next.js Frontends',
+        'Node.js & REST API Backends',
+        'Production ERP & Client Platforms',
+        'Problem Solving in Java & JavaScript',
       ],
       typeSpeed: 50,
       backSpeed: 30,
@@ -39,7 +39,7 @@ export default function Hero() {
   const stats = [
     { num: '01', label: 'Live Projects', value: '4+', icon: <FaLaptopCode /> },
     { num: '02', label: 'Current Role', value: 'Full Stack Dev', icon: <FaCode /> },
-    { num: '03', label: 'Company', value: 'Ebslon Infotech', icon: <FaCheckCircle /> },
+    { num: '03', label: 'Company', value: 'Ebslon Infotech', icon: <FaBuilding /> },
     { num: '04', label: 'Education', value: 'B.Tech IT (AKTU)', icon: <FaGraduationCap /> },
   ];
 
@@ -105,21 +105,18 @@ export default function Hero() {
                 }}
               >
                 <span>PY</span>
-                <span style={{ color: 'var(--accent)' }}>®</span>
               </div>
-              <div className="badge-pill" style={{ fontSize: '0.75rem', padding: '0.25rem 0.75rem' }}>
-                <span
-                  style={{
-                    width: '7px',
-                    height: '7px',
-                    borderRadius: '50%',
-                    background: '#10b981',
-                    boxShadow: '0 0 8px #10b981',
-                    display: 'inline-block',
-                  }}
-                />
-                Active Full Stack Intern @ Ebslon Infotech
-              </div>
+              {profile.openToWork && (
+                <button
+                  onClick={onHire}
+                  className="open-badge"
+                  style={{ cursor: 'pointer', fontFamily: 'inherit' }}
+                  title="See hiring details"
+                >
+                  <span className="open-dot" />
+                  Open to {profile.employmentType.toLowerCase()} roles
+                </button>
+              )}
             </div>
 
             <div
@@ -134,9 +131,9 @@ export default function Hero() {
                 gap: '1rem',
               }}
             >
-              <span>DEVELOPER PORTFOLIO</span>
+              <span>{profile.title}</span>
               <span>•</span>
-              <span>2026 EDITION</span>
+              <span>{profile.location}</span>
             </div>
           </div>
 
@@ -203,7 +200,9 @@ export default function Hero() {
                   marginBottom: '1.2rem',
                 }}
               >
-                Full Stack Developer Intern at <strong>Ebslon Infotech Pvt. Ltd.</strong> and B.Tech IT scholar. Building enterprise ERP modules, high-performance React & Next.js platforms, and algorithmic solutions with elegant frosted glass aesthetics.
+                Full Stack Developer at <strong>Ebslon Infotech Pvt. Ltd.</strong>, shipping features end-to-end on live
+                production systems: a multi-module enterprise ERP, a task-tracking PWA and a client business platform.
+                I build React &amp; Next.js interfaces, Node.js/Express REST APIs and MongoDB/MySQL data models.
               </p>
 
               {/* Location & Quick Info */}
@@ -219,11 +218,11 @@ export default function Hero() {
                 }}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <FaMapMarkerAlt style={{ color: 'var(--accent)' }} /> New Delhi, India
+                  <FaMapMarkerAlt style={{ color: 'var(--accent)' }} /> {profile.location}
                 </span>
                 <span>•</span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <FaPhoneAlt style={{ color: 'var(--accent)' }} /> +91-8882453789
+                  <FaUserTie style={{ color: 'var(--accent)' }} /> {profile.workMode}
                 </span>
               </div>
 
@@ -235,26 +234,23 @@ export default function Hero() {
                   flexWrap: 'wrap',
                 }}
               >
+                <button className="btn-primary" onClick={onHire}>
+                  <FaUserTie /> Hire Me <FaArrowRight style={{ fontSize: '0.75rem' }} />
+                </button>
+
+                <a
+                  className="btn-outline"
+                  href={profile.resumeUrl}
+                  download={profile.resumeFileName}
+                >
+                  <FaFileDownload style={{ color: 'var(--accent)' }} /> Download Resume
+                </a>
+
                 <button
-                  className="btn-primary"
+                  className="btn-outline"
                   onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
                 >
-                  <FaRocket /> View Live Projects <FaArrowRight style={{ fontSize: '0.75rem' }} />
-                </button>
-
-                {/* Direct 1-Click Resume Modal / Download */}
-                <button
-                  className="btn-outline"
-                  onClick={() => setShowResumeModal(true)}
-                >
-                  <FaFileDownload style={{ color: 'var(--accent)' }} /> Resume / CV
-                </button>
-
-                <button
-                  className="btn-outline"
-                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                >
-                  <FaEnvelope /> Contact
+                  <FaLaptopCode /> View Projects
                 </button>
               </div>
             </div>
@@ -316,10 +312,11 @@ export default function Hero() {
                       }}
                     >
                       <button
-                        onClick={() => setShowResumeModal(true)}
+                        onClick={onHire}
                         className="glass-circle-btn"
                         style={{ width: '32px', height: '32px', fontSize: '0.75rem' }}
-                        title="View Resume / Details"
+                        title="Hiring details"
+                        aria-label="Open hiring details"
                       >
                         <FaSearchPlus />
                       </button>
@@ -338,7 +335,7 @@ export default function Hero() {
                     textAlign: 'center',
                   }}
                 >
-                  Priti Yadav Btech IT
+                  {profile.title}
                 </div>
               </div>
 
@@ -499,131 +496,6 @@ export default function Hero() {
           <SocialLinks />
         </div>
       </div>
-
-      {/* Resume Modal with Direct PDF Download & View */}
-      <AnimatePresence>
-        {showResumeModal && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            style={{
-              position: 'fixed',
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              background: 'rgba(0,0,0,0.85)',
-              backdropFilter: 'blur(16px)',
-              WebkitBackdropFilter: 'blur(16px)',
-              zIndex: 3000,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: '1rem',
-            }}
-            onClick={() => setShowResumeModal(false)}
-          >
-            <motion.div
-              initial={{ scale: 0.9, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.9, y: 20 }}
-              className="glass-stage"
-              style={{
-                maxWidth: '540px',
-                width: '100%',
-                padding: '2.2rem',
-                background: 'rgba(12, 17, 30, 0.94)',
-                position: 'relative',
-              }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                onClick={() => setShowResumeModal(false)}
-                className="glass-circle-btn"
-                style={{
-                  position: 'absolute',
-                  top: '1.2rem',
-                  right: '1.2rem',
-                  width: '36px',
-                  height: '36px',
-                }}
-              >
-                <FaTimes />
-              </button>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-                <span className="editorial-num" style={{ fontSize: '1.8rem' }}>01</span>
-                <div>
-                  <h3 style={{ fontSize: '1.4rem', fontWeight: '800' }}>
-                    Priti Yadav — Developer Resume
-                  </h3>
-                  <p style={{ color: 'var(--accent)', fontSize: '0.85rem', fontWeight: '600' }}>
-                    Full Stack Developer Intern @ Ebslon Infotech Pvt. Ltd.
-                  </p>
-                </div>
-              </div>
-
-              <div
-                className="glass-nested-card"
-                style={{
-                  padding: '1.2rem',
-                  margin: '1.5rem 0',
-                  fontSize: '0.9rem',
-                  lineHeight: '1.65',
-                }}
-              >
-                <p><strong>Email:</strong> pritiyadavit25@gmail.com</p>
-                <p><strong>Phone:</strong> +91-8882453789</p>
-                <p><strong>Location:</strong> New Delhi, India</p>
-                <p><strong>Core Stack:</strong> React.js, Next.js, Node.js, Express, MongoDB, MySQL, Java, DSA</p>
-                <p style={{ marginTop: '0.5rem', color: '#10b981', fontWeight: '600', fontSize: '0.82rem' }}>
-                  ✓ Official PDF Resume Updated & Verified
-                </p>
-              </div>
-
-              {/* Direct PDF Download & View Actions */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-                <a
-                  href="/resume.pdf"
-                  download="Priti_Yadav_Resume.pdf"
-                  className="btn-primary"
-                  style={{ textDecoration: 'none', width: '100%', padding: '0.85rem', fontSize: '0.92rem' }}
-                >
-                  <FaFileDownload /> Direct Download PDF Resume
-                </a>
-
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-outline"
-                  style={{ textDecoration: 'none', width: '100%', padding: '0.75rem', fontSize: '0.9rem' }}
-                >
-                  <FaEye /> Open & View PDF in New Tab
-                </a>
-
-                <div style={{ display: 'flex', gap: '0.6rem', marginTop: '0.2rem' }}>
-                  <a
-                    href="mailto:pritiyadavit25@gmail.com?subject=Job%20Opportunity%20/%20Resume%20Inquiry%20-%20Priti%20Yadav"
-                    className="btn-outline"
-                    style={{ textDecoration: 'none', flex: 1, fontSize: '0.82rem', padding: '0.6rem' }}
-                  >
-                    <FaEnvelope /> Email Me
-                  </a>
-                  <a
-                    href="tel:+918882453789"
-                    className="btn-outline"
-                    style={{ textDecoration: 'none', flex: 1, fontSize: '0.82rem', padding: '0.6rem' }}
-                  >
-                    <FaPhoneAlt /> Call Direct
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       <style>{`
         @media (max-width: 768px) {

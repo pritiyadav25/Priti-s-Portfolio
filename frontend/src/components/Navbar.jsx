@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaBars, FaTimes } from 'react-icons/fa';
+import { FaBars, FaTimes, FaUserTie } from 'react-icons/fa';
 import ThemeToggle from './ThemeToggle';
 import ColorPicker from './ColorPicker';
 
-export default function Navbar({ setAccentColor }) {
+export default function Navbar({ setAccentColor, onHire }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -159,11 +159,17 @@ export default function Navbar({ setAccentColor }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginLeft: '0.5rem' }}>
             <ThemeToggle />
             <ColorPicker setAccentColor={setAccentColor} />
+            <button onClick={onHire} className="btn-accent nav-hire-btn">
+              <FaUserTie /> Hire Me
+            </button>
           </div>
         </nav>
 
         {/* Mobile Hamburger Button */}
-        <div style={{ display: 'none' }} className="mobile-toggle">
+        <div style={{ display: 'none', gap: '0.5rem', alignItems: 'center' }} className="mobile-toggle">
+          <button onClick={onHire} className="btn-accent nav-hire-btn">
+            <FaUserTie /> Hire Me
+          </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="glass-circle-btn"
@@ -243,7 +249,7 @@ export default function Navbar({ setAccentColor }) {
       <style>{`
         @media (max-width: 860px) {
           .desktop-nav { display: none !important; }
-          .mobile-toggle { display: block !important; }
+          .mobile-toggle { display: flex !important; }
         }
       `}</style>
     </header>

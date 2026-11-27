@@ -1,8 +1,14 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCommentDots, FaTimes, FaPaperPlane, FaRobot, FaTrashAlt } from 'react-icons/fa';
+import { profile } from '../data/profile';
 
 const initialFaqs = [
+  {
+    id: 'hiring',
+    question: '🤝 Hiring & Availability',
+    answer: '',
+  },
   {
     id: 'about',
     question: '💼 Current Role & About',
@@ -16,7 +22,7 @@ const initialFaqs = [
   {
     id: 'resume',
     question: '📄 Resume & CV Download',
-    answer: "You can download Priti's official updated PDF resume directly using the 'Resume / CV' button in the hero section, or open /resume.pdf directly in your browser!"
+    answer: "You can download Priti's official updated PDF resume directly using the 'Download Resume' button in the hero section, or open /resume.pdf directly in your browser!"
   },
   {
     id: 'skills',
@@ -96,8 +102,11 @@ export default function Chatbot() {
 
   const getBotResponse = (query) => {
     const q = query.toLowerCase();
+    if (q.includes('hiring') || q.includes('hire') || q.includes('availab') || q.includes('open to') || q.includes('notice') || q.includes('job') || q.includes('recruit')) {
+      return `Priti is ${profile.availability.toLowerCase()} — ${profile.employmentType.toLowerCase()} roles as ${profile.openTo.join(', ')} (${profile.workMode}). Tap "Hire Me" at the top for her resume and direct contacts, or email ${profile.email}.`;
+    }
     if (q.includes('resume') || q.includes('cv') || q.includes('download')) {
-      return "You can download Priti's official PDF resume directly by clicking the 'Resume / CV' button at the top, or by downloading /resume.pdf!";
+      return "You can download Priti's resume with the 'Download Resume' button at the top, or open /resume.pdf directly.";
     }
     if (q.includes('about') || q.includes('who is') || q.includes('ebslon') || q.includes('work') || q.includes('company')) {
       return 'Priti Yadav is currently a Full Stack Developer Intern at Ebslon Infotech Pvt. Ltd. She engineers scalable enterprise modules, React/Next.js platforms, and backend REST microservices.';
@@ -190,7 +199,7 @@ export default function Chatbot() {
                   <FaRobot />
                 </div>
                 <div>
-                  <div style={{ fontWeight: '800', fontSize: '0.95rem' }}>AI Glass Assistant</div>
+                  <div style={{ fontWeight: '800', fontSize: '0.95rem' }}>Portfolio Assistant</div>
                   <div style={{ fontSize: '0.72rem', color: 'var(--text-subtle)' }}>Priti Yadav Portfolio</div>
                 </div>
               </div>
